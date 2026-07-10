@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Automation for Service Businesses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0f2438;
+            --navy-light: #1a365d;
+            --navy-lighter: #2d5a7b;
+            --sage: #9db59c;
+            --sage-light: #b8c7b8;
+            --sage-dark: #7a8a79;
+            --white: #ffffff;
+            --off-white: #f9faf8;
+            --gray-light: #f1f3f1;
+            --gray-text: #5a6b5a;
+            --text-primary: #1a2d1a;
+            --text-secondary: #5a6b5a;
+            --text-muted: #8b9b8b;
+            --border: #e8ebe8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--white);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--navy);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 2rem;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage-dark);
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-cta:hover {
+            background: var(--navy-lighter);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 36, 56, 0.15);
+        }
+
+        .hero {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-accent {
+            color: var(--sage-dark);
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-lighter);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 36, 56, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            padding: 1rem 2rem;
+            border: 2px solid var(--navy);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-light);
+            transform: translateY(-2px);
+        }
+
+        .chatbot-container {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--gray-light);
+        }
+
+        .message {
+            display: flex;
+            animation: fadeInMessage 0.3s ease-out;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 0.875rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-bubble {
+            background: var(--white);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .message.user .message-bubble {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .chatbot-input-area {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.75rem;
+            background: var(--white);
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input-area input:focus {
+            outline: none;
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(157, 181, 156, 0.1);
+        }
+
+        .chatbot-input-area button {
+            background: var(--sage-dark);
+            color: var(--white);
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .chatbot-input-area button:hover {
+            background: var(--sage);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section.alt-bg {
+            background: var(--gray-light);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .problem-section .container {
+            max-width: 800px;
+        }
+
+        .problem-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .problem-stat {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--sage-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-stat strong {
+            color: var(--navy);
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .businesses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .business-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .business-card:hover {
+            border-color: var(--sage);
+            box-shadow: 0 8px 24px rgba(157, 181, 156, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .business-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .business-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .business-card p {
+            font-size: 0.95rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--sage-dark);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--sage);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .step-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .stars {
+            color: #d4a574;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: var(--sage);
+            color: var(--navy);
+            padding: 1.1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: var(--sage-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(157, 181, 156, 0.3);
+        }
+
+        footer {
+            background: var(--gray-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--sage-dark);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.25rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chatbot-container {
+                height: 420px;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .hero-cta-group button {
+                width: 100%;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .problem-stat {
+                padding: 1.5rem;
+            }
+
+            .businesses-grid,
+            .benefits-grid,
+            .process-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .chatbot-container {
+                height: 380px;
+            }
+
+            .message-bubble {
+                max-width: 90%;
+                font-size: 0.9rem;
+            }
+
+            .business-card,
+            .benefit-card,
+            .step-card,
+            .testimonial {
+                padding: 1.5rem;
+            }
+
+            .cta-section {
+                padding: 3rem 1rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 0.875rem 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: var(--gray-light);
+            border-radius: 3px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 3px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb:hover {
+            background: var(--sage-dark);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Appointment AI</div>
+            <ul class="nav-links">
+                <li><a href="#features">How It Works</a></li>
+                <li><a href="#businesses">For Your Business</a></li>
+                <li><a href="#testimonials">Results</a></li>
+            </ul>
+            <button class="nav-cta">Get Started</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Stop Losing Customers to <span class="hero-accent">Unanswered Calls</span></h1>
+                <p>Your AI answers every call. Books every appointment. Sends every reminder. 24/7, without hiring anyone. Built for salons, dentists, spas, and service businesses.</p>
+                <div class="hero-cta-group">
+                    <button class="btn-primary" onclick="scrollToDemo()">Try the Demo</button>
+                    <button class="btn-secondary">Schedule a Call</button>
+                </div>
+            </div>
+            <div class="chatbot-container" id="demoBot">
+                <div class="chatbot-header">Chat with our AI</div>
+                <div class="chatbot-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-bubble">Hi! How can I help you schedule an appointment today?</div>
+                    </div>
+                </div>
+                <div class="chatbot-input-area">
+                    <input type="text" id="userInput" placeholder="Type a message..." value="I'd like to book a haircut">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-section alt-bg">
+        <div class="container fade-in">
+            <h2>The Real Problem</h2>
+            <p class="problem-text">Every missed call is lost revenue. Every forgotten appointment hurts your reputation. Every scheduling conflict wastes your staff's time. You hired people to provide great service—not to answer phones and manage schedules.</p>
+            
+            <div class="problem-stat fade-in">
+                <strong>40%</strong>
+                <p>of service businesses lose customers to unanswered calls</p>
+            </div>
+            
+            <div class="problem-stat fade-in">
+                <strong>28%</strong>
+                <p>no-show rate for businesses without automated reminders</p>
+            </div>
+            
+            <div class="problem-stat fade-in">
+                <strong>6+ hours</strong>
+                <p>your team spends on scheduling work per week</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="businesses">
+        <div class="container">
+            <h2 class="fade-in">Built for Your Business</h2>
+            <div class="businesses-grid">
+                <div class="business-card fade-in">
+                    <div class="business-icon">💇</div>
+                    <h3>Hair Salons & Barbershops</h3>
+                    <p>Handle walk-ins, manage stylist schedules, reduce cancellations with automated reminders.</p>
+                </div>
+                <div class="business-card fade-in">
+                    <div class="business-icon">🦷</div>
+                    <h3>Dental Offices</h3>
+                    <p>Book appointments, confirm patients, reduce no-shows. HIPAA-compliant and trusted by dental practices.</p>
+                </div>
+                <div class="business-card fade-in">
+                    <div class="business-icon">💅</div>
+                    <h3>Spas & Massage</h3>
+                    <p>Manage complex service menus, cross-sell services, keep your book full with smart reminders.</p>
+                </div>
+                <div class="business-card fade-in">
+                    <div class="business-icon">🏋️</div>
+                    <h3>Fitness & Personal Training</h3>
+                    <p>Book classes, trainer sessions, reduce class no-shows, recover cancelled memberships.</p>
+                </div>
+                <div class="business-card fade-in">
+                    <div class="business-icon">🩺</div>
+                    <h3>Medical & Therapy</h3>
+                    <p>Manage patient intake, appointment confirmations, follow-up scheduling—all automated.</p>
+                </div>
+                <div class="business-card fade-in">
+                    <div class="business-icon">👗</div>
+                    <h3>Tailoring & Alterations</h3>
+                    <p>Schedule consultations, manage fittings, track alteration progress, customer communication.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="alt-bg" id="features">
+        <div class="container">
+            <h2 class="fade-in">What Happens When You Use AI</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-number">0</div>
+                    <h3>Missed Calls</h3>
+                    <p>Every call is answered instantly. Customers book themselves. No "please call back later."</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-number">-40%</div>
+                    <h3>No-Shows</h3>
+                    <p>Automated reminders via SMS and email cut no-shows in half. Confirmed appointments mean revenue.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-number">+25%</div>
+                    <h3>Appointment Volume</h3>
+                    <p>When you answer every call, you book more appointments. Available 24/7 means customers reach you when it matters.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-number">6+</div>
+                    <h3>Hours Saved Weekly</h3>
+                    <p>Your team stops managing schedules and focuses on customer experience. That's real productivity.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-number">24/7</div>
+                    <h3>Customer Service</h3>
+                    <p>Customers can book at 3 AM. Reschedule at midnight. No waiting for business hours.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-number">1</div>
+                    <h3>Day Setup</h3>
+                    <p>We integrate with your existing system. No migration. No chaos. Live in 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="fade-in">How It Works</h2>
+            <div class="process-grid">
+                <div class="step-card fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Call or Chat Arrives</h3>
+                    <p>Customer calls your number or texts your business. Our AI answers instantly with a human-like voice or text conversation.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">2</div>
+                    <h3>AI Understands Their Need</h3>
+                    <p>The AI asks simple questions: what service, when, which provider. Just like talking to a real receptionist.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Books the Appointment</h3>
+                    <p>AI checks your real calendar and books the slot. Checks your pricing. Collects their contact info. All in conversation.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">4</div>
+                    <h3>Confirmation Sent</h3>
+                    <p>Instant confirmation via SMS or email. Customer has proof. Your team sees the booking immediately.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">5</div>
+                    <h3>Reminder Before Appointment</h3>
+                    <p>24 hours before, customer gets a reminder. One click to confirm or reschedule. Cuts no-shows dramatically.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">6</div>
+                    <h3>You Focus on Delivery</h3>
+                    <p>Your business is fully booked. Your team isn't on phones. Everyone wins.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="alt-bg">
+        <div class="container">
+            <h2 class="fade-in">Why Businesses Trust Us</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial fade-in">
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-text">"We went from 42% no-shows to 12%. That's 30 more confirmed appointments per month. Our revenue is up 28%. This changed our business."</div>
+                    <div class="testimonial-author">Maria Garcia</div>
+                    <div class="testimonial-role">Owner, Garcia Salon & Spa</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <div class="testimonial-text">"My receptionist was on the phone 6 hours a day. Now she manages the business. The AI handles all scheduling. We hired someone to do actual work instead of just answering calls."</div>
+                    <div class="testimonial-author">Dr. James Chen</div>
+                    <div class="testimonial-role">Owner, Chen Dental Clinic</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <div class="testimonial-text">"Customers love it. No hold times. They can book at midnight. We get confirmations instantly. The system is so professional that customers think we're a big operation."</div>
+                    <div class="testimonial-author">Amanda Foster</div>
+                    <div class="testimonial-role">Manager, Foster Fitness Studio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section fade-in">
+        <div class="container">
+            <h2>Ready to Stop Missing Appointments?</h2>
+            <p>Most service businesses see results in the first week. Your team will have more time. Your customers will be happier. Your business will grow.</p>
+            <button class="cta-btn">Get Your AI Assistant Today</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Appointment AI. All rights reserved.</p>
+            <p>
+                <a href="#">Privacy Policy</a> · 
+                <a href="#">Terms of Service</a> · 
+                <a href="#">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        var conversationFlow = [
+            { type: 'user', text: 'I would like to book a haircut' },
+            { type: 'bot', text: 'Great! We have openings tomorrow at 2 PM or Thursday at 10 AM. Which works better for you?' },
+            { type: 'user', text: 'Thursday at 10 AM' },
+            { type: 'bot', text: 'Perfect! I have booked you with Sarah on Thursday at 10 AM. We will send you a confirmation text. See you then!' }
+        ];
+
+        var currentStep = 0;
+        var messagesContainer = document.getElementById('chatMessages');
+        var userInput = document.getElementById('userInput');
+
+        function sendMessage() {
+            if (currentStep >= conversationFlow.length) return;
+
+            var current = conversationFlow[currentStep];
+
+            var userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = '<div class="message-bubble">' + current.text + '</div>';
+            messagesContainer.appendChild(userMsg);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            currentStep++;
+
+            if (currentStep < conversationFlow.length && conversationFlow[currentStep].type === 'bot') {
+                setTimeout(function() {
+                    var botMsg = document.createElement('div');
+                    botMsg.className = 'message bot';
+                    botMsg.innerHTML = '<div class="message-bubble">' + conversationFlow[currentStep].text + '</div>';
+                    messagesContainer.appendChild(botMsg);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    currentStep++;
+
+                    if (currentStep >= conversationFlow.length) {
+                        userInput.disabled = true;
+                        userInput.placeholder = 'Demo complete. This is how effortless booking becomes.';
+                    }
+                }, 600);
+            }
+        }
+
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !userInput.disabled) {
+                sendMessage();
+            }
+        });
+
+        function scrollToDemo() {
+            document.getElementById('demoBot').scrollIntoView({behavior: 'smooth'});
+        }
+
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        var fadeInElements = document.querySelectorAll('.fade-in');
+        fadeInElements.forEach(function(el) {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
